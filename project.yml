@@ -18,6 +18,9 @@ targets:
     type: application
     platform: iOS
     sources: [Lullo]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: Lullo/Resources/Info.plist
       properties:
