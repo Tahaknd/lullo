@@ -1,0 +1,62 @@
+import Foundation
+import Observation
+import RevenueCat
+
+@MainActor
+protocol EntitlementService: AnyObject, Observable {
+    var isPremium: Bool { get }
+    func refresh() async
+    func restore() async throws
+}
+
+extension EntitlementService {
+    var gate: FeatureGate { FeatureGate(isPremium: isPremium) }
+}
+
+@MainActor @Observable
+final class RevenueCatEntitlementService: EntitlementService {
+    static let entitlementId = "premium"
+    private(set) var isPremium = false
+
+    /// Gerçek bir API anahtarı girilmeden (Task 17) RevenueCat yapılandırılmaz;
+    /// uygulama ücretsiz katmanda çalışır, paywall yer tutucu gösterir.
+    static var apiKey: String? {
+        let key = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String ?? ""
+        return key.isEmpty || key.contains("REPLACE_ME") ? nil : key
+    }
+    static var isConfigured: Bool { Purchases.isConfigured }
+
+    init() {
+        guard let key = Self.apiKey else { return }
+        Purchases.logLevel = .warn
+        Purchases.configure(withAPIKey: key)
+        Task { await listen() }
+    }
+
+    func refresh() async {
+        guard Self.isConfigured else { return }
+        if let info = try? await Purchases.shared.customerInfo() { apply(info) }
+    }
+
+    func restore() async throws {
+        guard Self.isConfigured else { throw CocoaError(.featureUnsupported) }
+        apply(try await Purchases.shared.restorePurchases())
+    }
+
+    /// Satın alma, yenileme ve iptal değişikliklerini dinler. Çevrimdışıyken RevenueCat önbelleği kullanılır.
+    private func listen() async {
+        for await info in Purchases.shared.customerInfoStream { apply(info) }
+    }
+
+    private func apply(_ info: CustomerInfo) {
+        isPremium = info.entitlements[Self.entitlementId]?.isActive == true
+    }
+}
+
+@MainActor @Observable
+final class MockEntitlementService: EntitlementService {
+    var isPremium: Bool
+    init(isPremium: Bool) { self.isPremium = isPremium }
+    func refresh() async {}
+    func restore() async throws { isPremium = true }
+}
