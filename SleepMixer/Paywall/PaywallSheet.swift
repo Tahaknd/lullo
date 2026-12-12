@@ -1,4 +1,5 @@
 import SwiftUI
+import RevenueCat
 import RevenueCatUI
 
 struct PaywallSheet: View {
@@ -26,7 +27,13 @@ struct PaywallSheet: View {
                 // Tasarım, fiyat vurgusu, deneme zaman çizelgesi ve geri yükle/koşullar düğmeleri
                 // RevenueCat panelindeki paywall şablonundan gelir; uygulama güncellenmeden değiştirilebilir.
                 PaywallView(displayCloseButton: true)
-                    .onPurchaseCompleted { _ in dismiss() }
+                    .onPurchaseCompleted { info in
+                        let premium = info.entitlements[RevenueCatEntitlementService.entitlementId]
+                        if premium?.isActive == true, premium?.periodType == .trial {
+                            Task { await TrialReminder.schedule() }
+                        }
+                        dismiss()
+                    }
                     .onRestoreCompleted { _ in dismiss() }
             } else {
                 // RevenueCat API anahtarı henüz girilmedi (Task 17)
