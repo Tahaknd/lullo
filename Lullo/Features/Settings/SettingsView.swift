@@ -24,7 +24,7 @@ struct SettingsView: View {
             }
             Section {
                 // TODO(yayın öncesi): gerçek gizlilik politikası sayfası (App Store için zorunlu)
-                Link(destination: URL(string: "https://example.com/privacy")!) { Text("settings.privacy") }
+                Link(destination: URL(string: "https://tahaknd.github.io/lullo/privacy/")!) { Text("settings.privacy") }
                 Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) { Text("settings.terms") }
             }
         }
