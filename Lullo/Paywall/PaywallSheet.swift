@@ -21,6 +21,7 @@ struct PaywallSheet: View {
         VStack(spacing: 0) {
             Text(headline)
                 .font(.headline)
+                .foregroundStyle(Theme.cream)
                 .multilineTextAlignment(.center)
                 .padding()
             if RevenueCatEntitlementService.isConfigured {
@@ -38,11 +39,14 @@ struct PaywallSheet: View {
             } else {
                 // RevenueCat API anahtarı henüz girilmedi (Task 17)
                 Spacer()
-                Text("paywall.unavailable").foregroundStyle(.secondary).padding()
+                Text("paywall.unavailable").foregroundStyle(Theme.mist).padding()
                 Button { dismiss() } label: { Text("common.close") }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(CreamButtonStyle())
+                    .padding(.horizontal, 40)
                 Spacer()
             }
         }
+        .background(NightBackground())
+        .fontDesign(.rounded)
     }
 }
