@@ -23,4 +23,15 @@ import Foundation
         #expect(catalog.sounds.filter { !$0.isPremium }.count == 8)
         #expect(catalog.sounds.count >= 25)
     }
+
+    /// Task 8: ses dosyaları eklenene kadar FAIL eder (beklenen). Eksik dosyaları listeler.
+    @Test func everyFileSoundIsBundled() throws {
+        let catalog = try SoundCatalog.bundled()
+        for sound in catalog.sounds {
+            if case .file(let name) = sound.source {
+                let base = (name as NSString).deletingPathExtension
+                #expect(Bundle.main.url(forResource: base, withExtension: "m4a") != nil, "eksik: \(name)")
+            }
+        }
+    }
 }
