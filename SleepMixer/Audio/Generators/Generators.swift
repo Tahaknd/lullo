@@ -57,3 +57,46 @@ struct BrownNoise: SoundGenerator {
         return (s, s)
     }
 }
+
+struct BinauralTone: SoundGenerator {
+    private var phaseL: Double = 0, phaseR: Double = 0
+    private let incL: Double, incR: Double
+    init(baseFrequency: Double, beatFrequency: Double, sampleRate: Double) {
+        incL = 2 * .pi * baseFrequency / sampleRate
+        incR = 2 * .pi * (baseFrequency + beatFrequency) / sampleRate
+    }
+    mutating func nextFrame() -> (Float, Float) {
+        phaseL += incL; if phaseL > 2 * .pi { phaseL -= 2 * .pi }
+        phaseR += incR; if phaseR > 2 * .pi { phaseR -= 2 * .pi }
+        return (Float(sin(phaseL)) * 0.3, Float(sin(phaseR)) * 0.3)
+    }
+}
+
+/// Yavaş genlik dalgalanmalı, hafif detune edilmiş sinüslerden oluşan pad (A minör akor)
+struct AmbientPad: SoundGenerator {
+    private let freqs: [Double] = [110, 110.6, 164.8, 220.4, 261.6]
+    private var phases: [Double]
+    private var lfoPhase: Double = 0
+    private let sampleRate: Double
+
+    init(sampleRate: Double) {
+        self.sampleRate = sampleRate
+        phases = Array(repeating: 0, count: 5)
+    }
+
+    mutating func nextFrame() -> (Float, Float) {
+        var l: Double = 0, r: Double = 0
+        for i in 0..<freqs.count {
+            phases[i] += 2 * .pi * freqs[i] / sampleRate
+            if phases[i] > 2 * .pi { phases[i] -= 2 * .pi }
+            let s = sin(phases[i])
+            // Sesleri stereo alana yay
+            let pan = Double(i) / Double(freqs.count - 1)
+            l += s * (1 - pan); r += s * pan
+        }
+        lfoPhase += 2 * .pi * 0.05 / sampleRate
+        if lfoPhase > 2 * .pi { lfoPhase -= 2 * .pi }
+        let amp = 0.08 * (0.6 + 0.4 * sin(lfoPhase))
+        return (Float(l * amp), Float(r * amp))
+    }
+}

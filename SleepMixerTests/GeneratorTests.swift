@@ -41,4 +41,17 @@ import Testing
         }
         #expect(db < dw / 5)
     }
+
+    @Test func binauralChannelsDiffer() {
+        var g = BinauralTone(baseFrequency: 200, beatFrequency: 10, sampleRate: 44_100)
+        assertSane(&g)
+        var differs = false
+        for _ in 0..<44_100 { let (l, r) = g.nextFrame(); if abs(l - r) > 0.01 { differs = true } }
+        #expect(differs)
+    }
+
+    @Test func ambientPadIsBoundedAndAudible() {
+        var g = AmbientPad(sampleRate: 44_100)
+        assertSane(&g)
+    }
 }
