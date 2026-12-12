@@ -59,7 +59,7 @@ Tap sounds to layer them and set each one's volume. Light rain with a crackling 
 NOISE THAT NEVER LOOPS
 White, pink and brown noise are generated live on your device, so they never repeat and never "click". Binaural tones help you settle into relaxed or focused states.
 
-30+ SOUNDS
+25+ SOUNDS
 • Noise: white, pink, brown, binaural alpha and theta
 • Water: light rain, heavy rain, rain on the roof, ocean waves, stream
 • Nature: forest, birds, crickets, wind, thunder
@@ -399,7 +399,7 @@ LULLO PREMIUM
 | 2 | Kilit ekranında çalan miks | Plays all night, even locked | Ekran kilitliyken bile bütün gece |
 | 3 | Zamanlayıcı sayfası | Fade out gently as you drift off | Uykuya dalarken yavaşça kısılır |
 | 4 | Hazır miksler listesi | One-tap mixes for sleep & focus | Uyku ve odak için hazır miksler |
-| 5 | Kategoriler, ses kartları | 30+ sounds, endless noise | 30+ ses, sonsuz gürültü |
+| 5 | Kategoriler, ses kartları | 25+ sounds, endless noise | 25+ ses, sonsuz gürültü |
 
 ---
 
