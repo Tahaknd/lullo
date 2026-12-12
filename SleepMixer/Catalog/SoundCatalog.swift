@@ -3,6 +3,9 @@ import Foundation
 struct SoundCatalog: Sendable {
     let sounds: [Sound]
 
+    /// Test ve yedek (katalog yüklenemezse) için
+    init(sounds: [Sound]) { self.sounds = sounds }
+
     init(data: Data) throws {
         sounds = try JSONDecoder().decode([Sound].self, from: data)
     }
