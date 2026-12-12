@@ -1,5 +1,5 @@
 import Testing
-@testable import SleepMixer
+@testable import Lullo
 
 @Suite struct GeneratorTests {
     func assertSane<G: SoundGenerator>(_ gen: inout G, samples: Int = 100_000) {

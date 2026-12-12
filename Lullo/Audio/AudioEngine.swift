@@ -189,7 +189,7 @@ final class AudioEngine {
     func updateNowPlaying() {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = mix.layers.isEmpty ? nil : [
             MPMediaItemPropertyTitle: nowPlayingTitle,
-            MPMediaItemPropertyArtist: "SleepMixer",
+            MPMediaItemPropertyArtist: "Lullo",
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
         ]
     }

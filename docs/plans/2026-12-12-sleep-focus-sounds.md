@@ -8,7 +8,7 @@
 
 **Tech Stack:** Swift 6, SwiftUI, iOS 17+, SwiftData, AVFoundation, MediaPlayer, RevenueCat + RevenueCatUI (SPM), XcodeGen, Swift Testing, ffmpeg (ses hazırlığı).
 
-**Çalışma adı:** `SleepMixer` (sonra değiştirilecek, bkz. tasarım dokümanı "Açık konular").
+**Çalışma adı:** `SleepMixer` → uygulama sonradan **Lullo** olarak yeniden adlandırıldı. Bu plandaki `SleepMixer` yolları artık `Lullo/`, `LulloTests/` ve `Lullo.xcodeproj` olarak geçerli.
 
 **Ortak komutlar**
 - Proje üret: `xcodegen generate`

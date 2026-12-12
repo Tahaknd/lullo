@@ -1,7 +1,7 @@
 import Testing
 import SwiftData
 import Foundation
-@testable import SleepMixer
+@testable import Lullo
 
 @Suite struct MixTests {
     @MainActor @Test func savesAndLoadsMix() throws {

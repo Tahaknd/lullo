@@ -100,6 +100,6 @@ Hesap/backend, Android, uyku takibi, sesli hikayeler, Apple Watch. Widget, Live 
 - **Elle:** Arka planda çalma, kilit ekranı kontrolleri, kesintiler, kulaklık çıkarma. Gerçek cihazda.
 
 ## Açık konular
-- Uygulama adı ve marka (bu klasörün adı `valorant-mobil-app`. Yeni bir proje klasörü açılması önerilir)
+- ~~Uygulama adı~~ → **Lullo** (repo: github.com/Tahaknd/lullo). Ürün id'leri: `lullo.weekly`, `lullo.yearly`, `lullo.lifetime`
 - Premium ses paketi seçimi ve bütçesi
 - App Store Connect ürün id'leri ve RevenueCat projesi kurulumu (kullanıcının hesabında yapılacak)

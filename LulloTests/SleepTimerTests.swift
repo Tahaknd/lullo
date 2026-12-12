@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import SleepMixer
+@testable import Lullo
 
 @Suite struct SleepTimerTests {
     let start = Date(timeIntervalSince1970: 0)

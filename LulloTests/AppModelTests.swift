@@ -1,5 +1,5 @@
 import Testing
-@testable import SleepMixer
+@testable import Lullo
 
 @Suite @MainActor struct AppModelTests {
     @Test func lockedActionsOpenPaywallWithContext() throws {

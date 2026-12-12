@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct SleepMixerApp: App {
+struct LulloApp: App {
     @State private var model = AppModel(entitlements: RevenueCatEntitlementService())
     @AppStorage("onboardingDone") private var onboardingDone = false
 

@@ -79,7 +79,7 @@ Bu beşi olmadan uygulamanın ücretsiz deneyimi eksik kalır.
 ## Hepsini indirdikten sonra
 
 ```bash
-for f in raw_sounds/*.wav; do id=$(basename "$f" .wav); scripts/make_loop.sh "$f" "SleepMixer/Resources/Sounds/$id.m4a"; done
+for f in raw_sounds/*.wav; do id=$(basename "$f" .wav); scripts/make_loop.sh "$f" "Lullo/Resources/Sounds/$id.m4a"; done
 xcodegen generate
 ```
 

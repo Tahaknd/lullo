@@ -1,5 +1,5 @@
 import Testing
-@testable import SleepMixer
+@testable import Lullo
 
 @Suite struct MixStateTests {
     @Test func togglingAddsAndRemovesLayers() {

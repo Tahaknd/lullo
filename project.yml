@@ -1,4 +1,4 @@
-name: SleepMixer
+name: Lullo
 options:
   bundleIdPrefix: com.example
   developmentLanguage: en
@@ -14,16 +14,16 @@ settings:
     SWIFT_VERSION: "6.0"
     DEVELOPMENT_TEAM: ""
 targets:
-  SleepMixer:
+  Lullo:
     type: application
     platform: iOS
-    sources: [SleepMixer]
+    sources: [Lullo]
     info:
-      path: SleepMixer/Resources/Info.plist
+      path: Lullo/Resources/Info.plist
       properties:
         UIBackgroundModes: [audio]
         UILaunchScreen: {}
-        CFBundleDisplayName: SleepMixer
+        CFBundleDisplayName: Lullo
         RevenueCatAPIKey: $(REVENUECAT_API_KEY)
     configFiles:
       Debug: Config/Secrets.xcconfig
@@ -33,22 +33,22 @@ targets:
         product: RevenueCat
       - package: RevenueCat
         product: RevenueCatUI
-  SleepMixerTests:
+  LulloTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [SleepMixerTests]
+    sources: [LulloTests]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
-      - target: SleepMixer
+      - target: Lullo
 schemes:
-  SleepMixer:
+  Lullo:
     build:
       targets:
-        SleepMixer: all
-        SleepMixerTests: [test]
+        Lullo: all
+        LulloTests: [test]
     run:
       storeKitConfiguration: Config/Products.storekit
     test:
-      targets: [SleepMixerTests]
+      targets: [LulloTests]

@@ -3,7 +3,7 @@
 Uygulamadaki her kayıtlı ses dosyasının kaynağı ve lisansı. Yayından önce eksiksiz olmalı.
 
 İş akışı: Freesound'dan (License = Creative Commons 0) indir → `raw_sounds/<id>.wav` (gitignore'da) →
-`scripts/make_loop.sh raw_sounds/<id>.wav SleepMixer/Resources/Sounds/<id>.m4a` → `xcodegen generate`.
+`scripts/make_loop.sh raw_sounds/<id>.wav Lullo/Resources/Sounds/<id>.m4a` → `xcodegen generate`.
 
 | id | Freesound URL | Yazar | Lisans | İndirme tarihi |
 |---|---|---|---|---|

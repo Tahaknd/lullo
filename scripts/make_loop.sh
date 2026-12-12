@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kullanım: scripts/make_loop.sh raw_sounds/rain_light.wav SleepMixer/Resources/Sounds/rain_light.m4a
+# Kullanım: scripts/make_loop.sh raw_sounds/rain_light.wav Lullo/Resources/Sounds/rain_light.m4a
 # İlk 3 saniyeyi sona crossfade'ler, böylece dosya kesintisiz döngüye girer.
 set -euo pipefail
 in="$1"; out="$2"; xf=3
