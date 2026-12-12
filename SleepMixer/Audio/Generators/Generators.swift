@@ -27,3 +27,33 @@ struct WhiteNoise: SoundGenerator {
         return (s, s)
     }
 }
+
+/// Paul Kellet "economy" pembe gürültü filtresi
+struct PinkNoise: SoundGenerator {
+    private var rng: Xorshift32
+    private var b0: Float = 0, b1: Float = 0, b2: Float = 0
+    init(seed: UInt32 = UInt32.random(in: 1...UInt32.max)) { rng = Xorshift32(seed: seed) }
+
+    mutating func nextFrame() -> (Float, Float) {
+        let white = rng.nextBipolar()
+        b0 = 0.99765 * b0 + white * 0.0990460
+        b1 = 0.96300 * b1 + white * 0.2965164
+        b2 = 0.57000 * b2 + white * 1.0526913
+        let pink = (b0 + b1 + b2 + white * 0.1848) * 0.15
+        let s = min(max(pink, -1), 1)
+        return (s, s)
+    }
+}
+
+/// Sızıntılı entegratör ile kahverengi (Brownian) gürültü
+struct BrownNoise: SoundGenerator {
+    private var rng: Xorshift32
+    private var last: Float = 0
+    init(seed: UInt32 = UInt32.random(in: 1...UInt32.max)) { rng = Xorshift32(seed: seed) }
+
+    mutating func nextFrame() -> (Float, Float) {
+        last = (last + 0.02 * rng.nextBipolar()) / 1.02
+        let s = min(max(last * 3.5, -1), 1)
+        return (s, s)
+    }
+}

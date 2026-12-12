@@ -18,4 +18,27 @@ import Testing
         var g = WhiteNoise(seed: 42)
         assertSane(&g)
     }
+
+    @Test func pinkNoiseIsBoundedAndAudible() {
+        var g = PinkNoise(seed: 7)
+        assertSane(&g)
+    }
+
+    @Test func brownNoiseIsBoundedAndAudible() {
+        var g = BrownNoise(seed: 7)
+        assertSane(&g)
+    }
+
+    @Test func brownNoiseIsSmootherThanWhite() {
+        // Kahverengi gürültüde ardışık örnekler arası fark çok daha küçüktür
+        var w = WhiteNoise(seed: 1), b = BrownNoise(seed: 1)
+        var dw: Float = 0, db: Float = 0
+        var pw = w.nextFrame().0, pb = b.nextFrame().0
+        for _ in 0..<10_000 {
+            let nw = w.nextFrame().0, nb = b.nextFrame().0
+            dw += abs(nw - pw); db += abs(nb - pb)
+            pw = nw; pb = nb
+        }
+        #expect(db < dw / 5)
+    }
 }
