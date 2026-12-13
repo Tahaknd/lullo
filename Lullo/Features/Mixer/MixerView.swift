@@ -41,6 +41,7 @@ struct MixerView: View {
                     }
                 }
                 .padding(.bottom, 24)
+                .readableWidth()
             }
             .scrollIndicators(.hidden)
         }

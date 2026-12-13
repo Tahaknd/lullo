@@ -72,6 +72,7 @@ struct SettingsView: View {
                 .padding(.horizontal, 20)
             }
             .padding(.bottom, 24)
+            .readableWidth()
         }
         .scrollIndicators(.hidden)
         .background(NightBackground())

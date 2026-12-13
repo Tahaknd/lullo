@@ -15,6 +15,8 @@ struct PaywallSheet: View {
                 // Tasarım, fiyat vurgusu, deneme zaman çizelgesi ve geri yükle/koşullar düğmeleri
                 // RevenueCat panelindeki paywall şablonundan gelir; uygulama güncellenmeden değiştirilebilir.
                 PaywallView(displayCloseButton: false)
+                    // iPad'de şablon tüm ekrana yayılıp gerilmesin; telefon genişliğine yakın ortalanmış sütun.
+                    .readableWidth(620)
                     .onPurchaseCompleted { info in
                         model.entitlements.apply(info)
                         let premium = info.entitlements[RevenueCatEntitlementService.entitlementId]

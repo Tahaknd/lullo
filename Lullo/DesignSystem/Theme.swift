@@ -219,6 +219,11 @@ struct SoftPressStyle: ButtonStyle {
 }
 
 extension View {
+    /// iPad gibi geniş ekranlarda içeriği ortada okunur genişlikte tutar; iPhone'da etkisi yoktur.
+    func readableWidth(_ maxWidth: CGFloat = 680) -> some View {
+        frame(maxWidth: maxWidth).frame(maxWidth: .infinity)
+    }
+
     /// Yumuşak cam kart zemini.
     func glassCard(cornerRadius: CGFloat = 26) -> some View {
         background(Theme.glass, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

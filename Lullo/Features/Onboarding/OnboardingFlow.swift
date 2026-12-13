@@ -95,6 +95,7 @@ struct OnboardingFlow: View {
             PageDots(count: 4, index: step)
         }
         .padding(24)
+        .readableWidth(560)
         .background(NightBackground())
         .fontDesign(.rounded)
         .preferredColorScheme(.dark)
