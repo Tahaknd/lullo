@@ -98,7 +98,7 @@ struct OnboardingFlow: View {
         .fontDesign(.rounded)
         .preferredColorScheme(.dark)
         .onAppear { model.audio.load([MixLayer(soundId: "rain_light", volume: 0.4)]) }
-        .sheet(isPresented: $showPaywall, onDismiss: { onboardingDone = true }) {
+        .fullScreenCover(isPresented: $showPaywall, onDismiss: { onboardingDone = true }) {
             PaywallSheet(context: .onboarding)
         }
     }

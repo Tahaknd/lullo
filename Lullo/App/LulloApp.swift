@@ -22,7 +22,7 @@ struct LulloApp: App {
                 if onboardingDone { RootView() } else { OnboardingFlow() }
             }
             .environment(model)
-            .sheet(item: $model.paywallContext) { PaywallSheet(context: $0) }
+            .fullScreenCover(item: $model.paywallContext) { PaywallSheet(context: $0) }
         }
         .modelContainer(for: Mix.self)
     }

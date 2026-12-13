@@ -6,24 +6,10 @@ struct PaywallSheet: View {
     let context: PaywallContext
     @Environment(\.dismiss) private var dismiss
 
-    var headline: LocalizedStringResource {
-        switch context {
-        case .onboarding: "paywall.headline.onboarding"
-        case .lockedSound: "paywall.headline.locked_sound"
-        case .layerLimit: "paywall.headline.layer_limit"
-        case .timerLimit: "paywall.headline.timer_limit"
-        case .mixLimit: "paywall.headline.mix_limit"
-        case .lockedPreset: "paywall.headline.locked_preset"
-        }
-    }
-
     var body: some View {
+        // Tam ekran: başlık, görsel ve paketler RevenueCat şablonundan gelir. Üstüne ek başlık
+        // koymak küçük ekranlarda (iPhone 11, SE) şablonu sıkıştırıyordu.
         VStack(spacing: 0) {
-            Text(headline)
-                .font(.headline)
-                .foregroundStyle(Theme.cream)
-                .multilineTextAlignment(.center)
-                .padding()
             if RevenueCatEntitlementService.isConfigured {
                 // Tasarım, fiyat vurgusu, deneme zaman çizelgesi ve geri yükle/koşullar düğmeleri
                 // RevenueCat panelindeki paywall şablonundan gelir; uygulama güncellenmeden değiştirilebilir.
@@ -46,7 +32,7 @@ struct PaywallSheet: View {
                 Spacer()
             }
         }
-        .background(NightBackground())
+        .background(NightBackground().ignoresSafeArea())
         .fontDesign(.rounded)
     }
 }
