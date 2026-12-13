@@ -25,7 +25,9 @@ struct LulloApp: App {
                 if onboardingDone { RootView() } else { OnboardingFlow() }
             }
             .environment(model)
-            .fullScreenCover(item: $model.paywallContext) { PaywallSheet(context: $0).environment(model) }
+            .fullScreenCover(item: $model.paywallContext, onDismiss: { model.paywallDismissed() }) {
+                PaywallSheet(context: $0).environment(model)
+            }
             // Uygulama öne geldiğinde (ör. App Store'da abonelik değişince) premium durumunu tazele.
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await model.entitlements.refresh() } }

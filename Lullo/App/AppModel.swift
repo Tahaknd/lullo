@@ -8,6 +8,16 @@ final class AppModel {
     let timer = SleepTimer()
     let entitlements: any EntitlementService
     var paywallContext: PaywallContext?
+    /// Son açılan paywall; kapanınca (her yoldan) analitiğe "kapattı mı, aldı mı" yazmak için.
+    var shownPaywall: PaywallContext?
+    var paywallConverted = false
+
+    /// Paywall'ı sunan ekranların onDismiss'inden çağrılır.
+    func paywallDismissed() {
+        guard let context = shownPaywall else { return }
+        if !paywallConverted { Analytics.track(.paywallClosed, ["context": context.rawValue]) }
+        shownPaywall = nil
+    }
 
     init(entitlements: any EntitlementService) {
         let catalog = (try? SoundCatalog.bundled()) ?? SoundCatalog(sounds: [])

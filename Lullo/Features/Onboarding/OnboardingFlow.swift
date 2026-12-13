@@ -103,7 +103,10 @@ struct OnboardingFlow: View {
         .onChange(of: step, initial: true) { _, step in
             Analytics.track(.onboardingStepViewed, ["step": step])
         }
-        .fullScreenCover(isPresented: $showPaywall, onDismiss: { onboardingDone = true }) {
+        .fullScreenCover(isPresented: $showPaywall, onDismiss: {
+            model.paywallDismissed()
+            onboardingDone = true
+        }) {
             PaywallSheet(context: .onboarding).environment(model)
         }
     }
