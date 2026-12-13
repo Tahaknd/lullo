@@ -12,7 +12,9 @@ struct LulloApp: App {
             return MockEntitlementService(isPremium: true)
         }
         #endif
-        return RevenueCatEntitlementService()
+        let service = RevenueCatEntitlementService()
+        Analytics.configure()   // RevenueCat'ten sonra: PostHog kimliğini RevenueCat'e iletir
+        return service
     }
     @AppStorage("onboardingDone") private var onboardingDone = false
     @Environment(\.scenePhase) private var scenePhase

@@ -83,6 +83,7 @@ final class RevenueCatEntitlementService: EntitlementService {
     func apply(_ info: CustomerInfo) {
         isPremium = info.entitlements[Self.entitlementId]?.isActive == true
         isLifetime = isPremium && info.nonSubscriptions.contains { $0.productIdentifier == Self.lifetimeProductId }
+        Analytics.setPremium(isPremium, lifetime: isLifetime)
     }
 }
 

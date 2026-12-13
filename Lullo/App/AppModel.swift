@@ -19,22 +19,30 @@ final class AppModel {
     }
 
     func tapSound(_ sound: Sound) {
-        if audio.mix.contains(sound.id) { audio.toggle(sound.id); return }
+        if audio.mix.contains(sound.id) {
+            audio.toggle(sound.id)
+            Analytics.track(.soundToggled, ["sound_id": sound.id, "on": false, "layer_count": audio.mix.layers.count])
+            return
+        }
         if let ctx = entitlements.gate.checkPlay(isPremiumSound: sound.isPremium,
                                                  activeLayerCount: audio.mix.layers.count) {
             paywallContext = ctx; return
         }
         audio.toggle(sound.id)
+        Analytics.track(.soundToggled, ["sound_id": sound.id, "on": true, "layer_count": audio.mix.layers.count,
+                                        "premium_sound": sound.isPremium])
     }
 
     func startTimer(minutes: Int?) {
         if let ctx = entitlements.gate.checkTimer(minutes: minutes) { paywallContext = ctx; return }
         if let minutes { timer.start(minutes: minutes) } else { timer.cancel() }
+        Analytics.track(.timerStarted, ["minutes": minutes ?? 0])
     }
 
     func openPreset(_ preset: PresetMix) {
         if let ctx = entitlements.gate.checkPreset(isPremiumPreset: preset.isPremium) { paywallContext = ctx; return }
         audio.nowPlayingTitle = String(localized: preset.nameKey)
         audio.load(preset.layers)
+        Analytics.track(.presetOpened, ["preset_id": preset.id, "premium_preset": preset.isPremium])
     }
 }

@@ -12,15 +12,21 @@ struct RootView: View {
         UITabBar.appearance().scrollEdgeAppearance = appearance
     }
 
+    @State private var tab = "mixer"
+
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             NavigationStack { MixerView() }
                 .tabItem { Label { Text("tab.mixer") } icon: { Image(systemName: "sparkles") } }
+                .tag("mixer")
             NavigationStack { MixesView() }
                 .tabItem { Label { Text("tab.mixes") } icon: { Image(systemName: "square.stack.fill") } }
+                .tag("mixes")
             NavigationStack { SettingsView() }
                 .tabItem { Label { Text("tab.settings") } icon: { Image(systemName: "gearshape.fill") } }
+                .tag("settings")
         }
+        .onChange(of: tab, initial: true) { _, tab in Analytics.track(.tabViewed, ["tab": tab]) }
         .tint(Theme.cream)
         .fontDesign(.rounded)
         .preferredColorScheme(.dark)

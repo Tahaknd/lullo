@@ -17,9 +17,24 @@ struct PaywallSheet: View {
                 PaywallView(displayCloseButton: false)
                     // iPad'de şablon tüm ekrana yayılıp gerilmesin; telefon genişliğine yakın ortalanmış sütun.
                     .readableWidth(620)
-                    .onPurchaseCompleted { info in
+                    .onPurchaseStarted { package in
+                        Analytics.track(.purchaseStarted, ["context": context.rawValue,
+                                                           "product_id": package.storeProduct.productIdentifier])
+                    }
+                    .onPurchaseCancelled {
+                        Analytics.track(.purchaseCancelled, ["context": context.rawValue])
+                    }
+                    .onPurchaseFailure { error in
+                        Analytics.track(.purchaseFailed, ["context": context.rawValue, "error_code": error.code])
+                    }
+                    .onPurchaseCompleted { transaction, info in
                         model.entitlements.apply(info)
                         let premium = info.entitlements[RevenueCatEntitlementService.entitlementId]
+                        Analytics.track(.purchaseCompleted, [
+                            "context": context.rawValue,
+                            "product_id": transaction?.productIdentifier ?? "unknown",
+                            "trial": premium?.periodType == .trial,
+                        ])
                         if premium?.isActive == true, premium?.periodType == .trial {
                             Task { await TrialReminder.schedule() }
                         }
@@ -28,6 +43,7 @@ struct PaywallSheet: View {
                     .onRestoreCompleted { info in
                         // Uygulamayı yeniden açmadan premium'un hemen görünmesi için sonucu doğrudan uygula.
                         model.entitlements.apply(info)
+                        Analytics.track(.restoreCompleted, ["is_premium": model.entitlements.isPremium])
                         dismiss()
                     }
             } else {
@@ -44,7 +60,10 @@ struct PaywallSheet: View {
         // RevenueCat'in yeni (V2) paywall'ları displayCloseButton'ı yok sayıyor; tam ekranda
         // kullanıcı sıkışmasın diye kapatma düğmesi her zaman uygulamadan gelir.
         .overlay(alignment: .topTrailing) {
-            Button { dismiss() } label: {
+            Button {
+                Analytics.track(.paywallClosed, ["context": context.rawValue])
+                dismiss()
+            } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Theme.cream.opacity(0.8))
@@ -58,6 +77,7 @@ struct PaywallSheet: View {
             .padding(.top, 4)
         }
         .fontDesign(.rounded)
+        .onAppear { Analytics.track(.paywallViewed, ["context": context.rawValue]) }
         // Paywall açıkken eski bir Lifetime satın alımı senkronlanırsa, gereksiz ikinci ödemeyi önlemek için kapat.
         .onChange(of: model.entitlements.isLifetime, initial: true) { _, isLifetime in
             if isLifetime { dismiss() }

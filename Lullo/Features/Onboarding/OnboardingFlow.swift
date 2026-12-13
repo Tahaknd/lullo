@@ -100,6 +100,9 @@ struct OnboardingFlow: View {
         .fontDesign(.rounded)
         .preferredColorScheme(.dark)
         .onAppear { model.audio.load([MixLayer(soundId: "rain_light", volume: 0.4)]) }
+        .onChange(of: step, initial: true) { _, step in
+            Analytics.track(.onboardingStepViewed, ["step": step])
+        }
         .fullScreenCover(isPresented: $showPaywall, onDismiss: { onboardingDone = true }) {
             PaywallSheet(context: .onboarding).environment(model)
         }
@@ -119,6 +122,7 @@ struct OnboardingFlow: View {
             model.audio.load(preset.layers)
         }
         if step == 3 {
+            Analytics.track(.onboardingCompleted, ["goals": goals.map(\.rawValue).sorted()])
             // Zaten premium olana (ör. yeniden yükleyen Lifetime sahibi) satış ekranı gösterme.
             if model.entitlements.isPremium { onboardingDone = true } else { showPaywall = true }
         } else { withAnimation(Theme.spring) { step += 1 } }
