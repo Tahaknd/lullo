@@ -14,7 +14,8 @@ struct SettingsView: View {
                 if model.entitlements.isPremium {
                     HStack(spacing: 14) {
                         Image(systemName: "moon.stars.fill").font(.title2).foregroundStyle(Theme.ink)
-                        Text("settings.premium_active").font(.headline).foregroundStyle(Theme.ink)
+                        Text(model.entitlements.isLifetime ? "settings.premium_lifetime" : "settings.premium_active")
+                            .font(.headline).foregroundStyle(Theme.ink)
                         Spacer()
                     }
                     .padding(20)
@@ -38,6 +39,8 @@ struct SettingsView: View {
                     .padding(.horizontal, 20)
                 }
 
+                // Lifetime sahibinin yönetecek aboneliği yok; bu kart hiç gösterilmez.
+                if !model.entitlements.isLifetime {
                 VStack(spacing: 0) {
                     // Premium kullanıcının geri yüklemeye ihtiyacı yok; yalnızca aboneliğini yönetir.
                     if model.entitlements.isPremium {
@@ -57,6 +60,7 @@ struct SettingsView: View {
                 }
                 .glassCard()
                 .padding(.horizontal, 20)
+                }
 
                 VStack(spacing: 0) {
                     link(icon: "hand.raised", title: "settings.privacy", url: "https://tahaknd.github.io/lullo/privacy/")

@@ -5,6 +5,8 @@ import RevenueCat
 @MainActor
 protocol EntitlementService: AnyObject, Observable {
     var isPremium: Bool { get }
+    /// Premium tek seferlik Lifetime satın alımından geliyor; yönetilecek abonelik yok.
+    var isLifetime: Bool { get }
     func refresh() async
     func restore() async throws
     /// Paywall'dan dönen satın alma / geri yükleme sonucunu hemen uygular.
@@ -20,7 +22,9 @@ final class RevenueCatEntitlementService: EntitlementService {
     static let entitlementId = "premium"
     /// App Store Connect'teki "Lullo Premium" abonelik grubu; yönetim ekranı yalnızca bunu gösterir.
     static let subscriptionGroupID = "22694728"
+    static let lifetimeProductId = "lullo.lifetime"
     private(set) var isPremium = false
+    private(set) var isLifetime = false
 
     /// Gerçek bir API anahtarı girilmeden (Task 17) RevenueCat yapılandırılmaz;
     /// uygulama ücretsiz katmanda çalışır, paywall yer tutucu gösterir.
@@ -58,12 +62,14 @@ final class RevenueCatEntitlementService: EntitlementService {
 
     func apply(_ info: CustomerInfo) {
         isPremium = info.entitlements[Self.entitlementId]?.isActive == true
+        isLifetime = isPremium && info.nonSubscriptions.contains { $0.productIdentifier == Self.lifetimeProductId }
     }
 }
 
 @MainActor @Observable
 final class MockEntitlementService: EntitlementService {
     var isPremium: Bool
+    var isLifetime = false
     init(isPremium: Bool) { self.isPremium = isPremium }
     func refresh() async {}
     func restore() async throws { isPremium = true }
