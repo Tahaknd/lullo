@@ -12,7 +12,7 @@ struct RootView: View {
         UITabBar.appearance().scrollEdgeAppearance = appearance
     }
 
-    @State private var tab = "mixer"
+    @State private var tab = ScreenshotScene.current == .mixes ? "mixes" : "mixer"
 
     var body: some View {
         TabView(selection: $tab) {

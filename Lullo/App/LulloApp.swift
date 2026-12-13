@@ -25,6 +25,13 @@ struct LulloApp: App {
                 if onboardingDone { RootView() } else { OnboardingFlow() }
             }
             .environment(model)
+            .task {
+                // DEBUG: mağaza görüntüleri için hazır durum (bkz. ScreenshotScene)
+                guard let scene = ScreenshotScene.current else { return }
+                onboardingDone = true
+                model.audio.load(ScreenshotScene.demoLayers)
+                if scene == .timer { model.timer.start(minutes: 45) }
+            }
             .fullScreenCover(item: $model.paywallContext, onDismiss: { model.paywallDismissed() }) {
                 PaywallSheet(context: $0).environment(model)
             }

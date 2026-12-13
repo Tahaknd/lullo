@@ -44,6 +44,11 @@ struct MixerView: View {
                 .readableWidth()
             }
             .scrollIndicators(.hidden)
+            .task {
+                guard ScreenshotScene.current == .sounds else { return }
+                try? await Task.sleep(for: .seconds(1))
+                proxy.scrollTo(SoundCategory.water, anchor: .top)
+            }
         }
         .background(NightBackground())
         .safeAreaInset(edge: .bottom) { NowPlayingBar() }

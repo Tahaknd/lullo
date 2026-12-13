@@ -93,6 +93,11 @@ struct NowPlayingBar: View {
             }
         }
         .animation(Theme.spring, value: model.audio.mix.layers.isEmpty)
+        .task {
+            guard ScreenshotScene.current == .timer else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            showTimer = true
+        }
         .sheet(isPresented: $showTimer) {
             TimerSheet()
                 .presentationDetents([.height(600)])

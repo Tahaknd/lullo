@@ -146,5 +146,82 @@ def main():
                            check=True, capture_output=True)
             print("wrote", out.relative_to(ROOT))
 
+# ---------------------------------------------------------------------------
+# Localized store screenshots: --locales [locale ...]
+# Captions come from docs/app-store/locales/<locale>.json, raw captures from
+# Design/screenshots/raw/<app_lang>/{iphone,ipad}/ (scripts/capture_screenshots.sh).
+# Output: Design/screenshots/store/<locale>/{iphone,ipad}/NN_name.png
+# ---------------------------------------------------------------------------
+import html as _html, json
+
+FIT = """<script>
+for (const h of document.querySelectorAll('h1')) {
+  let size = parseFloat(getComputedStyle(h).fontSize);
+  const max = h.clientWidth;
+  for (const line of h.querySelectorAll('span')) {
+    while (line.scrollWidth > max && size > 40) { size -= 2; h.style.fontSize = size + 'px'; }
+  }
+}
+</script>"""
+
+PHONE_SCENES = [("01_mix", 0, "mixer"), ("02_locked", 1, None), ("03_timer", 2, "timer"),
+                ("04_mixes", 3, "mixes"), ("05_sounds", 4, "sounds")]
+IPAD_SCENES = [("01_mix", 0, "mixer"), ("02_timer", 2, "timer"), ("03_mixes", 3, "mixes"),
+               ("04_sounds", 4, "sounds")]
+
+def caption_html(c, rtl):
+    l1, l2 = _html.escape(c["line1"]), _html.escape(c["line2"])
+    d = " dir='rtl'" if rtl else ""
+    return (f"<h1{d}><span style='display:block;white-space:nowrap'>{l1}</span>"
+            f"<span style='display:block;white-space:nowrap'><em>{l2}</em></span></h1>")
+
+def mix_title(app_lang):
+    cat = json.loads((ROOT / "Lullo/Resources/Localizable.xcstrings").read_text())
+    loc = cat["strings"]["nowplaying.custom_mix"]["localizations"]
+    return (loc.get(app_lang) or loc["en"])["stringUnit"]["value"]
+
+def main_locales(only):
+    files = sorted((ROOT / "docs/app-store/locales").glob("*.json"))
+    icon = (ROOT / "Design/lullo-icon-1024.png").as_uri()
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in files:
+            locale = f.stem
+            if only and locale not in only:
+                continue
+            meta = json.loads(f.read_text())
+            lang, caps = meta["app_lang"], meta["captions"]
+            rtl = lang == "ar"
+            raw = ROOT / "Design/screenshots/raw" / lang
+            out = ROOT / "Design/screenshots/store" / locale
+            for kind, scenes, css, stars, w, h, frame in [
+                ("iphone", PHONE_SCENES, CSS, STARS, W, H, "phone"),
+                ("ipad", IPAD_SCENES, IPAD_CSS, IPAD_STARS, IPAD_W, IPAD_H, "tablet")]:
+                (out / kind).mkdir(parents=True, exist_ok=True)
+                for name, ci, scene in scenes:
+                    if scene:
+                        shot = raw / kind / f"{scene}.png"
+                        if not shot.exists():
+                            sys.exit(f"missing {shot}")
+                        screen = f'<div class="screen"><img src="{shot.as_uri()}"></div>'
+                    else:
+                        screen = (LOCK.replace("ICON", icon)
+                                  .replace("Saturday, January 10", "")
+                                  .replace("Rain by the Sea", _html.escape(mix_title(lang))))
+                    html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}</style></head>"
+                            f"<style>h1{{left:70px!important;right:70px!important}}</style>"
+                            f"<body>{stars}{caption_html(caps[ci], rtl)}<div class='{frame}'>{screen}</div>"
+                            f"{FIT}</body></html>")
+                    page = pathlib.Path(tmp) / f"{locale}-{kind}-{name}.html"
+                    page.write_text(html)
+                    target = out / kind / f"{name}.png"
+                    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                                    "--force-device-scale-factor=1", "--allow-file-access-from-files",
+                                    f"--window-size={w},{h}", f"--screenshot={target}", page.as_uri()],
+                                   check=True, capture_output=True)
+            print("wrote", out.relative_to(ROOT))
+
 if __name__ == "__main__":
-    main()
+    if "--locales" in sys.argv:
+        main_locales(sys.argv[sys.argv.index("--locales") + 1:])
+    else:
+        main()

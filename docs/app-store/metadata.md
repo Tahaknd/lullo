@@ -93,7 +93,7 @@ Seslere dokunarak katmanla, her birinin seviyesini ayarla. Uyku için hafif yağ
 ASLA TEKRAR ETMEYEN GÜRÜLTÜ
 Beyaz, pembe ve kahverengi gürültü cihazında canlı olarak üretilir; hiç tekrar etmez, döngü sesi duyulmaz. Binaural tonlar rahatlamana ya da odaklanmana yardımcı olur.
 
-30'DAN FAZLA SES
+25'TEN FAZLA SES
 • Gürültü: beyaz, pembe, kahverengi, binaural alfa ve teta
 • Su: hafif yağmur, sağanak, çatıda yağmur, dalgalar, dere
 • Doğa: orman, kuşlar, cırcır böceği, rüzgar, gök gürültüsü
@@ -127,7 +127,7 @@ Toca los sonidos para combinarlos y ajusta el volumen de cada uno. Lluvia suave 
 RUIDO QUE NUNCA SE REPITE
 El ruido blanco, rosa y marrón se genera en tiempo real en tu dispositivo: nunca se repite ni hace "clic". Los tonos binaurales te ayudan a relajarte o concentrarte.
 
-MÁS DE 30 SONIDOS
+MÁS DE 25 SONIDOS
 • Ruido: blanco, rosa, marrón, binaural alfa y theta
 • Agua: lluvia suave, aguacero, lluvia en el tejado, olas, arroyo
 • Naturaleza: bosque, pájaros, grillos, viento, truenos
@@ -161,7 +161,7 @@ Toque nos sons para sobrepô-los e ajuste o volume de cada um. Chuva leve com la
 RUÍDO QUE NUNCA SE REPETE
 Os ruídos branco, rosa e marrom são gerados ao vivo no seu aparelho, sem repetição e sem "cliques". Tons binaurais ajudam você a relaxar ou focar.
 
-MAIS DE 30 SONS
+MAIS DE 25 SONS
 • Ruído: branco, rosa, marrom, binaural alfa e teta
 • Água: chuva leve, temporal, chuva no telhado, ondas do mar, riacho
 • Natureza: floresta, pássaros, grilos, vento, trovões
@@ -195,7 +195,7 @@ Tippe auf Klänge, um sie zu kombinieren, und stelle die Lautstärke einzeln ein
 RAUSCHEN OHNE WIEDERHOLUNG
 Weißes, rosa und braunes Rauschen wird live auf deinem Gerät erzeugt – ohne Wiederholung und ohne Klicken. Binaurale Töne helfen dir, zur Ruhe zu kommen oder dich zu fokussieren.
 
-ÜBER 30 KLÄNGE
+ÜBER 25 KLÄNGE
 • Rauschen: weiß, rosa, braun, binaural Alpha und Theta
 • Wasser: leichter Regen, Platzregen, Regen auf dem Dach, Meereswellen, Bach
 • Natur: Wald, Vögel, Grillen, Wind, Donner
@@ -229,7 +229,7 @@ Touchez les sons pour les superposer et réglez le volume de chacun. Pluie douce
 UN BRUIT QUI NE SE RÉPÈTE JAMAIS
 Les bruits blanc, rose et brun sont générés en direct sur votre appareil : aucune répétition, aucun « clic ». Les sons binauraux vous aident à vous détendre ou à vous concentrer.
 
-PLUS DE 30 SONS
+PLUS DE 25 SONS
 • Bruits : blanc, rose, brun, binaural alpha et thêta
 • Eau : pluie légère, averse, pluie sur le toit, vagues, ruisseau
 • Nature : forêt, oiseaux, grillons, vent, tonnerre
@@ -263,7 +263,7 @@ Lulloは、自分でミックスしたサウンドで、眠り・集中・リラ
 繰り返さないノイズ
 ホワイト・ピンク・ブラウンノイズは端末上でリアルタイムに生成されるため、繰り返しやつなぎ目のノイズがありません。バイノーラルトーンがリラックスや集中を助けます。
 
-30種類以上のサウンド
+25種類以上のサウンド
 • ノイズ：ホワイト、ピンク、ブラウン、バイノーラル（アルファ・シータ）
 • 水：小雨、大雨、屋根の雨音、波の音、小川
 • 自然：森、鳥のさえずり、コオロギ、風、雷
@@ -297,7 +297,7 @@ Lullo는 직접 믹스한 사운드로 잠들고, 집중하고, 휴식할 수 �
 반복되지 않는 소음
 백색·핑크·갈색소음은 기기에서 실시간으로 생성되어 반복되거나 끊기는 소리가 없습니다. 바이노럴 톤이 휴식과 집중을 돕습니다.
 
-30가지 이상의 사운드
+25가지 이상의 사운드
 • 소음: 백색, 핑크, 갈색, 바이노럴 알파·세타
 • 물: 가랑비, 폭우, 지붕 위 빗소리, 파도, 시냇물
 • 자연: 숲, 새소리, 귀뚜라미, 바람, 천둥
@@ -331,7 +331,7 @@ Lullo 用你亲手混合的声音，帮助你入睡、专注和放松。
 永不重复的噪音
 白噪音、粉红噪音和褐噪音在设备上实时生成，不会重复，也没有循环接缝。双耳节拍帮助你放松或集中注意力。
 
-30 多种声音
+25 多种声音
 • 噪音：白噪音、粉红噪音、褐噪音、双耳节拍 α 波与 θ 波
 • 水声：细雨、暴雨、屋顶雨声、海浪、溪流
 • 自然：森林、鸟鸣、蟋蟀、风声、雷声
@@ -365,7 +365,7 @@ LULLO PREMIUM
 ضوضاء لا تتكرر أبدًا
 تُولَّد الضوضاء البيضاء والوردية والبنية مباشرةً على جهازك، فلا تتكرر ولا تسمع أي انقطاع. وتساعدك النغمات ثنائية الأذن على الاسترخاء أو التركيز.
 
-أكثر من 30 صوتًا
+أكثر من 25 صوتًا
 • الضوضاء: بيضاء، وردية، بنية، نغمات ثنائية الأذن ألفا وثيتا
 • الماء: مطر خفيف، مطر غزير، مطر على السطح، أمواج البحر، جدول ماء
 • الطبيعة: غابة، طيور، صراصير الليل، رياح، رعد
