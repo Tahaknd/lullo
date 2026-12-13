@@ -19,13 +19,11 @@
 - Mağaza görselleri: `Design/screenshots/store/<ASC-locale>/iphone` (6.9", 5 adet) ve `/ipad` (13", 4 adet).
   - Üretmek için: `python3 scripts/make_store_screenshots.py --locales [locale ...]`.
 
-## 1.0 onaylandıktan sonra
-1. App Store Connect → Lullo → iOS App → "+" ile **1.0.1** sürümünü oluştur.
-2. **App Information** ve **1.0.1 sürüm sayfası**:
-   - Her yerelleştirmeyi ekle.
-   - App Information'a ad ve alt başlığı gir.
-   - Sürüm sayfasına açıklama, anahtar kelimeler, tanıtım metni ve What's New'i gir.
-   - Hepsi `docs/app-store/locales/` içinde (Claude Chrome üzerinden girebilir).
-3. Her yerelleştirmeye iPhone 6.9" ve iPad 13" görsellerini yükle.
-4. Build olarak **1.0.1 (11)**'i seç, Save → Add for Review → Submit.
-5. Aynı dönemde Türkiye fiyatlarını güncelle: Weekly ₺149,99, Yearly ₺999,99 (inceleme sırasında kilitliydi).
+## Durum (14 Aralık 2026)
+- 1.0 onaylandı ve yayında (Ready for Distribution).
+- 1.0.1 (11) incelemeye gönderildi: **Waiting for Review**, onaydan sonra otomatik yayın.
+  - 23 yerelleştirmenin metinleri girildi.
+  - Her yerelleştirmeye iPhone 6.9" (5) ve iPad 13" (4) görsel yüklendi.
+- Türkiye fiyatları planlandı, **15 Aralık 2026**'da devreye girecek (Apple en erken bu tarihe izin verdi):
+  - Weekly ₺299,99 → ₺149,99
+  - Yearly ₺1.999,99 → ₺999,99
