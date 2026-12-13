@@ -18,6 +18,8 @@ extension EntitlementService {
 @MainActor @Observable
 final class RevenueCatEntitlementService: EntitlementService {
     static let entitlementId = "premium"
+    /// App Store Connect'teki "Lullo Premium" abonelik grubu; yönetim ekranı yalnızca bunu gösterir.
+    static let subscriptionGroupID = "22694728"
     private(set) var isPremium = false
 
     /// Gerçek bir API anahtarı girilmeden (Task 17) RevenueCat yapılandırılmaz;

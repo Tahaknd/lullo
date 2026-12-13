@@ -72,7 +72,8 @@ struct SettingsView: View {
         .scrollIndicators(.hidden)
         .background(NightBackground())
         .toolbar(.hidden, for: .navigationBar)
-        .manageSubscriptionsSheet(isPresented: $showManage)
+        .manageSubscriptionsSheet(isPresented: $showManage,
+                                   subscriptionGroupID: RevenueCatEntitlementService.subscriptionGroupID)
         .alert(restoreMessage ?? "", isPresented: Binding(get: { restoreMessage != nil }, set: { if !$0 { restoreMessage = nil } })) {}
     }
 

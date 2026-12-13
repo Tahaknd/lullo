@@ -14,7 +14,7 @@ struct PaywallSheet: View {
             if RevenueCatEntitlementService.isConfigured {
                 // Tasarım, fiyat vurgusu, deneme zaman çizelgesi ve geri yükle/koşullar düğmeleri
                 // RevenueCat panelindeki paywall şablonundan gelir; uygulama güncellenmeden değiştirilebilir.
-                PaywallView(displayCloseButton: true)
+                PaywallView(displayCloseButton: false)
                     .onPurchaseCompleted { info in
                         model.entitlements.apply(info)
                         let premium = info.entitlements[RevenueCatEntitlementService.entitlementId]
@@ -39,6 +39,22 @@ struct PaywallSheet: View {
             }
         }
         .background(NightBackground().ignoresSafeArea())
+        // RevenueCat'in yeni (V2) paywall'ları displayCloseButton'ı yok sayıyor; tam ekranda
+        // kullanıcı sıkışmasın diye kapatma düğmesi her zaman uygulamadan gelir.
+        .overlay(alignment: .topTrailing) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.cream.opacity(0.8))
+                    .frame(width: 36, height: 36)
+                    .background(.white.opacity(0.1), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text("common.close"))
+            .padding(.trailing, 12)
+            .padding(.top, 4)
+        }
         .fontDesign(.rounded)
     }
 }
