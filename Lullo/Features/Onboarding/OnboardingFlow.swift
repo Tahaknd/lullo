@@ -99,7 +99,7 @@ struct OnboardingFlow: View {
         .preferredColorScheme(.dark)
         .onAppear { model.audio.load([MixLayer(soundId: "rain_light", volume: 0.4)]) }
         .fullScreenCover(isPresented: $showPaywall, onDismiss: { onboardingDone = true }) {
-            PaywallSheet(context: .onboarding)
+            PaywallSheet(context: .onboarding).environment(model)
         }
     }
 
