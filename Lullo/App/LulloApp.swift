@@ -15,6 +15,7 @@ struct LulloApp: App {
         return RevenueCatEntitlementService()
     }
     @AppStorage("onboardingDone") private var onboardingDone = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -23,6 +24,10 @@ struct LulloApp: App {
             }
             .environment(model)
             .fullScreenCover(item: $model.paywallContext) { PaywallSheet(context: $0) }
+            // Uygulama öne geldiğinde (ör. App Store'da abonelik değişince) premium durumunu tazele.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Task { await model.entitlements.refresh() } }
+            }
         }
         .modelContainer(for: Mix.self)
     }

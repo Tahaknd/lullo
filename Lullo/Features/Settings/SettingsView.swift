@@ -39,14 +39,19 @@ struct SettingsView: View {
                 }
 
                 VStack(spacing: 0) {
+                    // Premium kullanıcının geri yüklemeye ihtiyacı yok; yalnızca aboneliğini yönetir.
                     if model.entitlements.isPremium {
                         row(icon: "creditcard", title: "settings.manage_subscription") { showManage = true }
-                        divider
-                    }
-                    row(icon: "arrow.clockwise", title: "settings.restore") {
-                        Task {
-                            do { try await model.entitlements.restore(); restoreMessage = String(localized: "settings.restore_ok") }
-                            catch { restoreMessage = String(localized: "settings.restore_failed") }
+                    } else {
+                        row(icon: "arrow.clockwise", title: "settings.restore") {
+                            Task {
+                                do {
+                                    try await model.entitlements.restore()
+                                    // Geri yükleme hata vermese de bu Apple Hesabında satın alım olmayabilir.
+                                    restoreMessage = String(localized: model.entitlements.isPremium
+                                                            ? "settings.restore_ok" : "settings.restore_none")
+                                } catch { restoreMessage = String(localized: "settings.restore_failed") }
+                            }
                         }
                     }
                 }

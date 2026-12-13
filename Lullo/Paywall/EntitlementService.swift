@@ -7,6 +7,8 @@ protocol EntitlementService: AnyObject, Observable {
     var isPremium: Bool { get }
     func refresh() async
     func restore() async throws
+    /// Paywall'dan dönen satın alma / geri yükleme sonucunu hemen uygular.
+    func apply(_ info: CustomerInfo)
 }
 
 extension EntitlementService {
@@ -28,9 +30,13 @@ final class RevenueCatEntitlementService: EntitlementService {
 
     init() {
         guard let key = Self.apiKey else { return }
-        Purchases.logLevel = .warn
-        Purchases.configure(withAPIKey: key)
+        if !Purchases.isConfigured {
+            Purchases.logLevel = .warn
+            Purchases.configure(withAPIKey: key)
+        }
         Task { await listen() }
+        // Açılışta önbelleği beklemeden sunucudaki güncel durumu da çek.
+        Task { await refresh() }
     }
 
     func refresh() async {
@@ -48,7 +54,7 @@ final class RevenueCatEntitlementService: EntitlementService {
         for await info in Purchases.shared.customerInfoStream { apply(info) }
     }
 
-    private func apply(_ info: CustomerInfo) {
+    func apply(_ info: CustomerInfo) {
         isPremium = info.entitlements[Self.entitlementId]?.isActive == true
     }
 }
@@ -59,4 +65,5 @@ final class MockEntitlementService: EntitlementService {
     init(isPremium: Bool) { self.isPremium = isPremium }
     func refresh() async {}
     func restore() async throws { isPremium = true }
+    func apply(_ info: CustomerInfo) {}
 }
