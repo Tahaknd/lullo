@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RevenueCat
+import StoreKit
 
 @MainActor
 protocol EntitlementService: AnyObject, Observable {
@@ -48,6 +49,25 @@ final class RevenueCatEntitlementService: EntitlementService {
     func refresh() async {
         guard Self.isConfigured else { return }
         if let info = try? await Purchases.shared.customerInfo() { apply(info) }
+        // Yeniden yükleme sonrası RevenueCat yeni anonim kullanıcıyı eski satın alımlarla eşleştirmez.
+        // Cihazdaki Apple hesabında Lullo satın alımı varsa (ör. Lifetime) sessizce senkronla; yoksa
+        // kullanıcı onboarding paywall'ında zaten sahip olduğu premium'u tekrar satın alabiliyordu.
+        if !isPremium, await Self.hasStoreKitEntitlement(),
+           let info = try? await Purchases.shared.syncPurchases() {
+            apply(info)
+        }
+    }
+
+    static let productIds: Set<String> = ["lullo.weekly", "lullo.yearly", lifetimeProductId]
+
+    /// StoreKit 2 ile cihazdaki aktif Lullo satın alımlarına bakar; parola sormaz.
+    private static func hasStoreKitEntitlement() async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result, productIds.contains(transaction.productID) {
+                return true
+            }
+        }
+        return false
     }
 
     func restore() async throws {

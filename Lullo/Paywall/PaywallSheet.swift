@@ -56,5 +56,9 @@ struct PaywallSheet: View {
             .padding(.top, 4)
         }
         .fontDesign(.rounded)
+        // Paywall açıkken eski bir Lifetime satın alımı senkronlanırsa, gereksiz ikinci ödemeyi önlemek için kapat.
+        .onChange(of: model.entitlements.isLifetime, initial: true) { _, isLifetime in
+            if isLifetime { dismiss() }
+        }
     }
 }

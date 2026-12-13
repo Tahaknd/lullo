@@ -85,7 +85,8 @@ struct OnboardingFlow: View {
             Spacer()
             if step != 2 {
                 Button { next() } label: {
-                    Text(step == 3 ? LocalizedStringKey("onboarding.continue_trial") : "onboarding.next")
+                    Text(step == 3 && !model.entitlements.isPremium
+                         ? LocalizedStringKey("onboarding.continue_trial") : "onboarding.next")
                 }
                 .buttonStyle(CreamButtonStyle())
                 .opacity(step == 1 && goals.isEmpty ? 0.4 : 1)
@@ -116,7 +117,10 @@ struct OnboardingFlow: View {
             model.audio.nowPlayingTitle = String(localized: preset.nameKey)
             model.audio.load(preset.layers)
         }
-        if step == 3 { showPaywall = true } else { withAnimation(Theme.spring) { step += 1 } }
+        if step == 3 {
+            // Zaten premium olana (ör. yeniden yükleyen Lifetime sahibi) satış ekranı gösterme.
+            if model.entitlements.isPremium { onboardingDone = true } else { showPaywall = true }
+        } else { withAnimation(Theme.spring) { step += 1 } }
     }
 }
 
