@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compose captioned App Store screenshots (1320x2868) from raw simulator captures.
 
-Usage: python3 scripts/make_store_screenshots.py
-Reads Design/screenshots/raw/*.png, writes Design/screenshots/store/*.png via headless Chrome.
+Usage: python3 scripts/make_store_screenshots.py          # iPhone 6.9" (1320x2868)
+       python3 scripts/make_store_screenshots.py --ipad   # iPad 13" (2064x2752)
+Reads Design/screenshots/raw[-ipad]/*.png, writes Design/screenshots/store[-ipad]/*.png via headless Chrome.
 """
-import pathlib, subprocess, tempfile
+import pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "Design/screenshots/raw"
@@ -74,7 +75,60 @@ LOCK = """
   <div style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:380px;height:14px;border-radius:7px;background:#fff"></div>
 </div>"""
 
+IPAD_SLIDES = [
+    ("01_mix", "Mix your perfect <em>sleep sound</em>", "1_mixer.png"),
+    ("02_timer", "Fade out gently <em>as you drift off</em>", "3_timer.png"),
+    ("03_mixes", "One-tap mixes for <em>sleep &amp; focus</em>", "4_mixes.png"),
+]
+
+IPAD_W, IPAD_H = 2064, 2752
+IPAD_CSS = f"""
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+html,body {{ width:{IPAD_W}px; height:{IPAD_H}px; overflow:hidden; }}
+body {{
+  font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  background: radial-gradient(1700px 1200px at 80% 0%, #3A3A8C 0%, rgba(58,58,140,0) 60%),
+              linear-gradient(180deg, #23266A 0%, #14163A 55%, #0B0C24 100%);
+  color:#F5E6C8; position:relative;
+}}
+.star {{ position:absolute; border-radius:50%; background:#F5E6C8; }}
+h1 {{ position:absolute; top:150px; left:120px; right:120px; text-align:center;
+  font-size:124px; line-height:1.1; font-weight:700; letter-spacing:-2px; }}
+h1 em {{ font-style:normal; color:#B9B0E8; }}
+.tablet {{ position:absolute; left:50%; top:500px; transform:translateX(-50%);
+  width:1700px; height:2247px; border-radius:96px; padding:30px;
+  background:#05060F; box-shadow:0 0 0 6px #2E3170, 0 60px 160px rgba(0,0,0,.65); }}
+.screen {{ width:100%; height:100%; border-radius:68px; overflow:hidden; }}
+.screen img {{ width:100%; height:100%; display:block; }}
+"""
+
+IPAD_STARS = "".join(
+    f'<div class="star" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px;opacity:{o}"></div>'
+    for x, y, s, o in [(140,90,9,.8),(420,430,6,.5),(1900,130,11,.9),(1640,440,7,.6),
+                       (980,60,6,.5),(70,560,7,.4),(1990,640,6,.5),(1340,40,5,.6)])
+
+def render(html, out, w, h, tmp):
+    page = pathlib.Path(tmp) / f"{out.stem}.html"
+    page.write_text(html)
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                    "--force-device-scale-factor=1", "--allow-file-access-from-files",
+                    f"--window-size={w},{h}", f"--screenshot={out}", page.as_uri()],
+                   check=True, capture_output=True)
+    print("wrote", out.relative_to(ROOT))
+
+def main_ipad():
+    raw, out_dir = ROOT / "Design/screenshots/raw-ipad", ROOT / "Design/screenshots/store-ipad"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, caption, shot in IPAD_SLIDES:
+            html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{IPAD_CSS}</style></head>"
+                    f"<body>{IPAD_STARS}<h1>{caption}</h1><div class='tablet'><div class='screen'>"
+                    f"<img src='{(raw / shot).as_uri()}'></div></div></body></html>")
+            render(html, out_dir / f"{name}.png", IPAD_W, IPAD_H, tmp)
+
 def main():
+    if "--ipad" in sys.argv:
+        return main_ipad()
     OUT.mkdir(parents=True, exist_ok=True)
     icon = (ROOT / "Design/lullo-icon-1024.png").as_uri()
     with tempfile.TemporaryDirectory() as tmp:
