@@ -109,7 +109,7 @@ struct NowPlayingBar: View {
             Button(String(localized: "common.save")) {
                 let name = mixName.isEmpty ? String(localized: "nowplaying.custom_mix") : mixName
                 context.insert(Mix(name: name, layers: model.audio.mix.layers))
-                Analytics.track(.mixSaved, ["layer_count": model.audio.mix.layers.count])
+                model.mixSaved(layerCount: model.audio.mix.layers.count)
                 model.audio.nowPlayingTitle = name
                 model.audio.updateNowPlaying()
                 mixName = ""

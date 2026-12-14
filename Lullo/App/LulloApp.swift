@@ -37,7 +37,10 @@ struct LulloApp: App {
             }
             // Uygulama öne geldiğinde (ör. App Store'da abonelik değişince) premium durumunu tazele.
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Task { await model.entitlements.refresh() } }
+                if phase == .active {
+                    Task { await model.entitlements.refresh() }
+                    if onboardingDone { model.requestReviewIfDue() }
+                }
             }
         }
         .modelContainer(for: Mix.self)

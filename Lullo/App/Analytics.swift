@@ -64,5 +64,6 @@ enum Analytics {
         case purchaseCancelled = "purchase_cancelled"
         case purchaseFailed = "purchase_failed"
         case restoreCompleted = "restore_completed"
+        case reviewPrompted = "review_prompted"
     }
 }
