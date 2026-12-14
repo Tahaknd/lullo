@@ -16,8 +16,20 @@ enum Analytics {
 
     private static var isEnabled = false
 
+    /// Debug build'ler (simülatör, ekran görüntüsü çekimi) ve testler canlı veriyi kirletmesin.
+    /// Debug'da analitiği denemek için: `-LulloAnalytics YES` başlatma argümanı.
+    static var isAllowedInThisBuild: Bool {
+        let env = ProcessInfo.processInfo.environment
+        if env["XCTestConfigurationFilePath"] != nil || env["XCTestBundlePath"] != nil { return false }
+        #if DEBUG
+        return UserDefaults.standard.bool(forKey: "LulloAnalytics")
+        #else
+        return true
+        #endif
+    }
+
     static func configure() {
-        guard let key = apiKey, !isEnabled else { return }
+        guard isAllowedInThisBuild, let key = apiKey, !isEnabled else { return }
         let config = PostHogConfig(apiKey: key, host: host)
         config.captureApplicationLifecycleEvents = true   // Application Installed / Opened / Backgrounded
         config.captureScreenViews = false                 // SwiftUI'da güvenilmez; sekmeleri kendimiz yolluyoruz
