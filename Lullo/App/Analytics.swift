@@ -77,5 +77,7 @@ enum Analytics {
         case purchaseFailed = "purchase_failed"
         case restoreCompleted = "restore_completed"
         case reviewPrompted = "review_prompted"
+        case presetPreviewStarted = "preset_preview_started"
+        case presetPreviewEnded = "preset_preview_ended"
     }
 }

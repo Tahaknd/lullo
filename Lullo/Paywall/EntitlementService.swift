@@ -40,6 +40,8 @@ final class RevenueCatEntitlementService: EntitlementService {
         if !Purchases.isConfigured {
             Purchases.logLevel = .warn
             Purchases.configure(withAPIKey: key)
+            // Apple Ads: hangi reklam/anahtar kelimeden geldiğini RevenueCat'e bildirir (ATT gerekmez).
+            Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
         }
         Task { await listen() }
         // Açılışta önbelleği beklemeden sunucudaki güncel durumu da çek.

@@ -2,7 +2,7 @@ import Foundation
 
 /// Bir kural aşıldığında hangi bağlamda paywall gösterileceği
 enum PaywallContext: String, Identifiable, Equatable, Sendable {
-    case onboarding, lockedSound, layerLimit, timerLimit, mixLimit, lockedPreset
+    case onboarding, lockedSound, layerLimit, timerLimit, mixLimit, lockedPreset, presetPreview
     var id: String { rawValue }
 }
 

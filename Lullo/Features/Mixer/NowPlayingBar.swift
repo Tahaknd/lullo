@@ -37,11 +37,23 @@ struct NowPlayingBar: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.cream)
                             .lineLimit(1)
-                        Text(layerNames)
-                            .font(.caption)
-                            .foregroundStyle(Theme.mist.opacity(0.8))
+                        if let preview = model.preview {
+                            HStack(spacing: 4) {
+                                Text("nowplaying.preview")
+                                Text("·")
+                                Text(timerInterval: Date.now...max(preview.endsAt, .now), countsDown: true)
+                                    .monospacedDigit()
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.lavender)
                             .lineLimit(1)
-                            .contentTransition(.opacity)
+                        } else {
+                            Text(layerNames)
+                                .font(.caption)
+                                .foregroundStyle(Theme.mist.opacity(0.8))
+                                .lineLimit(1)
+                                .contentTransition(.opacity)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -64,7 +76,9 @@ struct NowPlayingBar: View {
                     .accessibilityLabel(Text("timer.title"))
 
                     Button {
-                        if let ctx = model.entitlements.gate.checkSaveMix(existingCount: mixes.count) {
+                        if model.preview != nil {
+                            model.paywallContext = .presetPreview   // ön dinlenen premium karışım kaydedilemez
+                        } else if let ctx = model.entitlements.gate.checkSaveMix(existingCount: mixes.count) {
                             model.paywallContext = ctx
                         } else { showSave = true }
                     } label: {

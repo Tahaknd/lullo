@@ -37,7 +37,7 @@ struct MixesView: View {
                                     Button {
                                         withAnimation(Theme.spring) {
                                             model.audio.nowPlayingTitle = mix.name
-                                            model.audio.load(mix.layers)
+                                            model.loadSavedMix(mix.layers)
                                         }
                                     } label: {
                                         Label { Text(mix.name) } icon: { Image(systemName: "heart.fill") }

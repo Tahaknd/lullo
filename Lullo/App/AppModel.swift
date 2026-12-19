@@ -15,6 +15,14 @@ final class AppModel {
     /// RootView bunu görünce sistemin puan penceresini açar ve sıfırlar.
     var reviewRequested = false
 
+    /// Kilitli hazır karışımın ücretsiz ön dinlemesi: önce duysun, sonra paywall.
+    struct PresetPreview: Equatable { let presetId: String; let endsAt: Date }
+    private(set) var preview: PresetPreview?
+    var previewDuration: Duration = .seconds(30)
+    /// Her kilitli karışım oturum başına bir kez dinletilir; tekrar dokununca doğrudan paywall.
+    private var previewedPresetIds: Set<String> = []
+    private var previewTask: Task<Void, Never>?
+
     /// Paywall'ı sunan ekranların onDismiss'inden çağrılır.
     func paywallDismissed() {
         guard let context = shownPaywall else { return }
@@ -72,9 +80,54 @@ final class AppModel {
     }
 
     func openPreset(_ preset: PresetMix) {
-        if let ctx = entitlements.gate.checkPreset(isPremiumPreset: preset.isPremium) { paywallContext = ctx; return }
+        cancelPreview()
+        if let ctx = entitlements.gate.checkPreset(isPremiumPreset: preset.isPremium) {
+            guard !previewedPresetIds.contains(preset.id) else { paywallContext = ctx; return }
+            startPreview(preset)
+            return
+        }
         audio.nowPlayingTitle = String(localized: preset.nameKey)
         audio.load(preset.layers)
         Analytics.track(.presetOpened, ["preset_id": preset.id, "premium_preset": preset.isPremium])
+    }
+
+    /// Kaydedilmiş bir karışım çalınmadan önce süren ön dinlemeyi bırakır.
+    func loadSavedMix(_ layers: [MixLayer]) {
+        cancelPreview()
+        audio.load(layers)
+    }
+
+    private func startPreview(_ preset: PresetMix) {
+        previewedPresetIds.insert(preset.id)
+        audio.nowPlayingTitle = String(localized: preset.nameKey)
+        audio.load(preset.layers)
+        preview = PresetPreview(presetId: preset.id, endsAt: .now.addingTimeInterval(
+            Double(previewDuration.components.seconds) + Double(previewDuration.components.attoseconds) / 1e18))
+        Analytics.track(.presetPreviewStarted, ["preset_id": preset.id])
+        let duration = previewDuration
+        previewTask = Task { [weak self] in
+            try? await Task.sleep(for: duration)
+            guard !Task.isCancelled else { return }
+            self?.finishPreview()
+        }
+    }
+
+    /// Süre doldu: premium alınmadıysa sesi durdur ve paywall'ı aç.
+    func finishPreview() {
+        guard let current = preview else { return }
+        previewTask?.cancel(); previewTask = nil
+        preview = nil
+        let converted = entitlements.isPremium
+        Analytics.track(.presetPreviewEnded, ["preset_id": current.presetId, "converted": converted])
+        guard !converted else { return }
+        audio.stopAll()
+        timer.cancel()
+        if paywallContext == nil { paywallContext = .presetPreview }   // açık paywall'ı yeniden sunma
+    }
+
+    private func cancelPreview() {
+        guard preview != nil else { return }
+        previewTask?.cancel(); previewTask = nil
+        preview = nil
     }
 }
