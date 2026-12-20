@@ -2,9 +2,8 @@
 
 ## Durum
 
-- 2026-12-19: Build 13 yüklendi (VALID) ve 1.0.3 incelemeye gönderildi (Waiting for Review).
-- Onaydan sonra otomatik yayınlanacak.
-- 1.0.2 (12) yayında.
+- 2026-12-19: Build 13 yüklendi (VALID) ve 1.0.3 incelemeye gönderildi.
+- 2026-12-19 20:22 UTC: 1.0.3 onaylandı ve yayında (ABD, TR, PL mağazalarında doğrulandı).
 
 ## İçerik
 
