@@ -25,6 +25,15 @@ struct LulloApp: App {
                 if onboardingDone { RootView() } else { OnboardingFlow() }
             }
             .environment(model)
+            #if DEBUG
+            .task {
+                // Paywall tasarımını doğrudan açar: `-onboardingDone YES -LulloPaywallDemo soundPreview`
+                guard let context = UserDefaults.standard.string(forKey: "LulloPaywallDemo")
+                    .flatMap(PaywallContext.init(rawValue:)) else { return }
+                let sound = context == .soundPreview ? model.catalog.sound(id: "train") : nil
+                model.showPaywall(context, subject: sound.map(PaywallSubject.sound))
+            }
+            #endif
             .task {
                 // DEBUG: mağaza görüntüleri için hazır durum (bkz. ScreenshotScene)
                 guard let scene = ScreenshotScene.current else { return }
@@ -37,6 +46,7 @@ struct LulloApp: App {
             }
             // Uygulama öne geldiğinde (ör. App Store'da abonelik değişince) premium durumunu tazele.
             .onChange(of: scenePhase) { _, phase in
+                if phase == .active { model.startWelcomeCountdown() } else { model.stopWelcomeCountdown() }
                 if phase == .active {
                     Task { await model.entitlements.refresh() }
                     if onboardingDone { model.requestReviewIfDue() }

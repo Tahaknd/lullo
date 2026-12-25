@@ -24,7 +24,7 @@ struct SettingsView: View {
                                 in: RoundedRectangle(cornerRadius: 28, style: .continuous))
                     .padding(.horizontal, 20)
                 } else {
-                    Button { model.paywallContext = .onboarding } label: {
+                    Button { model.showPaywall(.settings) } label: {
                         VStack(alignment: .leading, spacing: 10) {
                             Image(systemName: "moon.stars.fill").font(.title)
                             Text("settings.go_premium").font(.title3.weight(.semibold))

@@ -11,4 +11,11 @@ import Foundation
             #expect(value != "__missing__" && value != key, "çeviri yok: \(key)")
         }
     }
+
+    @Test func everyGoalHasAPaywallHeadline() {
+        for goal in Goal.allCases {
+            let key = "paywall.headline.goal.\(goal.rawValue)"
+            #expect(Bundle.main.localizedString(forKey: key, value: "__missing__", table: nil) != "__missing__")
+        }
+    }
 }

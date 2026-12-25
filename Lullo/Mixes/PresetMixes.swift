@@ -1,6 +1,6 @@
 import Foundation
 
-struct PresetMix: Identifiable, Sendable {
+struct PresetMix: Identifiable, Equatable, Sendable {
     let id: String
     let isPremium: Bool
     let layers: [MixLayer]

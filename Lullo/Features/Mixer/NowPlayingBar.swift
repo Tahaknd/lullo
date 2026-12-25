@@ -33,7 +33,7 @@ struct NowPlayingBar: View {
                     .accessibilityLabel(Text(model.audio.isPlaying ? "accessibility.pause" : "accessibility.play"))
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(model.audio.nowPlayingTitle)
+                        Text(model.preview?.subject.name ?? model.audio.nowPlayingTitle)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.cream)
                             .lineLimit(1)
@@ -76,10 +76,11 @@ struct NowPlayingBar: View {
                     .accessibilityLabel(Text("timer.title"))
 
                     Button {
-                        if model.preview != nil {
-                            model.paywallContext = .presetPreview   // ön dinlenen premium karışım kaydedilemez
+                        if let preview = model.preview {
+                            // ön dinlenen premium içerik kaydedilemez
+                            model.showPaywall(preview.subject.previewContext, subject: preview.subject)
                         } else if let ctx = model.entitlements.gate.checkSaveMix(existingCount: mixes.count) {
-                            model.paywallContext = ctx
+                            model.showPaywall(ctx)
                         } else { showSave = true }
                     } label: {
                         Image(systemName: "heart")

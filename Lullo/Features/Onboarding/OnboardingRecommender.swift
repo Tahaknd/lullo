@@ -7,6 +7,11 @@ enum Goal: String, CaseIterable, Identifiable, Sendable {
 }
 
 enum OnboardingRecommender {
+    /// Paywall başlığında kullanılacak tek hedef; önceliği hazır karışım seçimiyle aynı.
+    static func primaryGoal(for goals: Set<Goal>) -> Goal {
+        [.sleep, .focus, .baby, .relax].first(where: goals.contains) ?? .sleep
+    }
+
     static func preset(for goals: Set<Goal>) -> PresetMix {
         let id: String
         if goals.contains(.sleep) { id = "rainy_cabin" }
