@@ -2,8 +2,14 @@
 
 ## Durum
 
-- 2026-12-25: Kod hazır. App Store Connect'e yüklenmedi, incelemeye gönderilmedi.
-- Göndermeden önce: gerçek cihazda sandbox ile yıllık deneme, satın alma iptali ve geri yükleme denenmeli (simülatör App Store ürünlerini çekemiyor).
+- 2026-12-25: Build 14 TestFlight'a yüklendi; hesap sahibi satın alma testini telefonda sorunsuz tamamladı.
+- 2026-12-25: 1.0.4 incelemeye gönderildi (Waiting for Review). Onaydan sonra otomatik yayınlanacak.
+- 23 dilde Yenilikler metni girildi ve geri okundu. Mağaza görselleri 1.0.3 ile aynı (207 adet).
+- App Review notu düzeltildi: PostHog ve AdServices beyan edildi (eski not "üçüncü taraf analitik yok" diyordu), kilitli ses akışı güncellendi.
+
+## Açık iş
+
+- Gizlilik politikası Apple Ads (AdServices) atfından söz etmiyor; 1.0.3'ten beri RevenueCat'e gönderiliyor.
 
 ## Neden
 
