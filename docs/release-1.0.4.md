@@ -6,10 +6,7 @@
 - 2026-12-25: 1.0.4 incelemeye gönderildi (Waiting for Review). Onaydan sonra otomatik yayınlanacak.
 - 23 dilde Yenilikler metni girildi ve geri okundu. Mağaza görselleri 1.0.3 ile aynı (207 adet).
 - App Review notu düzeltildi: PostHog ve AdServices beyan edildi (eski not "üçüncü taraf analitik yok" diyordu), kilitli ses akışı güncellendi.
-
-## Açık iş
-
-- Gizlilik politikası Apple Ads (AdServices) atfından söz etmiyor; 1.0.3'ten beri RevenueCat'e gönderiliyor.
+- 2026-12-25: Gizlilik politikasına Apple Ads (AdServices) ölçümü eklendi (EN + TR).
 
 ## Neden
 
